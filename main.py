@@ -17,8 +17,12 @@ def main():
         raise ValueError("pitch must be 1 to 140 characters")
     if "\n" in PITCH or "\r" in PITCH:
         raise ValueError("pitch must be a single line")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in PITCH):
+        raise ValueError("pitch must not contain control characters")
+    if "  " in PITCH:
+        raise ValueError("pitch must not contain a double space")
     if PITCH != PITCH.strip():
-        raise ValueError("pitch must not be only white space")
+        raise ValueError("pitch must not have leading or trailing whitespace")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(PITCH)
